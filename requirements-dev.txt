@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8.0
+# nur für das Einfrieren (tools/zpv_make_data.py) und Gegenproben in den Tests, nicht für die App
+scipy>=1.14
+ortools>=9.10

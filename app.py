@@ -110,6 +110,19 @@ Weiter unten: die Experimente **🔬 2 bis 4**, **🚧 Wo die Annahmen enden** u
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/zufalls-pivot-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Personen sollen so in Gruppen eingeteilt werden, dass möglichst wenige Urteile „passt“ und „passt nicht“ verletzt werden. Der **Zufalls-Pivot** wählt zufällig eine Person und nimmt alle noch freien dazu, die zu ihr passen. Bei einem Urteil je Paar sind im **Erwartungswert** höchstens dreimal so viele Widersprüche zugesagt wie nötig.
+
+Für einen **einzelnen Lauf** ist damit keine solche Grenze zugesagt. Auf einer gebauten Eingabe ist das Mittel dasselbe Vielfache des Nötigen, einmal bei meist optimalen und selten sehr teuren Läufen, einmal bei lauter gleich teuren. Mit anderen Mitteln ist diese Eingabe leicht. Alle Eingaben sind ausgedacht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/zufalls-pivot-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert der Pivot", expanded=True):
     st.markdown(
         """
@@ -418,6 +431,26 @@ Nachbarn: ein verwandtes Modell mit Beziehungsgewichten und festen Tischgrößen
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/zufalls-pivot-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist für jedes Paar von Personen ein Urteil „passt“ oder „passt nicht“. Gesucht ist eine Einteilung in beliebig viele Gruppen mit möglichst wenigen Widersprüchen. Zugesagt ist eine Grenze für den Mittelwert über die zufällige Pivotwahl bei fester Eingabe.
+
+| Symbol | Bedeutung |
+|---|---|
+| $V$, $n$ | die Personen und ihre Zahl |
+| $N^+(u)$, $N^-(u)$ | Personen, die zu $u$ passen bzw. nicht passen |
+| $R$ | die noch freien Personen |
+| OPT | kleinste mögliche Zahl von Widersprüchen |
+| $c(u,R)$ | Widersprüche, die der Schritt mit Pivot $u$ festlegt |
+| $E(R)$ | erwartete Kosten des Zufalls-Pivot auf $R$ |
+| $x_e$, $T$ | Gewicht auf dem Paar $e$ und die Menge der Dreiergruppen mit zweimal „passt“ und einmal „passt nicht“ |
+| $m'$, $k$ | Zahl der nicht passenden Paare der gebauten Eingabe und Zahl der Läufe |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/zufalls-pivot-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Eingabe.** Eine Menge $V$ mit $n$ Elementen; jedes Paar ist „+“ (passt) oder „−“ (passt nicht), jedes mit Gewicht 1. Gesucht ist eine Einteilung von $V$ mit möglichst wenigen Widersprüchen: „+“-Paare in verschiedenen Gruppen plus „−“-Paare in derselben Gruppe. $\mathrm{OPT}$ ist die kleinste Zahl.

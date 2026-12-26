@@ -15,7 +15,7 @@ Für jedes Paar von Personen liegt ein Urteil vor, „passt“ (+) oder „passt
 ## Modell
 
 * Eingabe: n Knoten, jedes Paar hat genau ein Urteil, Gewicht 1. Ausgabe: eine Einteilung in beliebig viele Gruppen. Kosten = Zahl der Widersprüche, OPT = kleinste Kosten.
-* Zugesagt (Ailon, Charikar, Newman 2008, Satz 6.1): E[Kosten] ≤ 3 · OPT, Erwartung über die Pivotwahl bei fester Eingabe. **Je Lauf ist nichts mit 3 zugesagt.** Wegen Kosten ≥ OPT folgt nach Markov (eine Zeile, eigene Folgerung): P(ein Lauf > (3 + ε) · OPT) ≤ 2/(2 + ε), also verfehlen k unabhängige Läufe die Marke alle höchstens mit (2/(2 + ε))^k. Dass Wiederholen unter 3 · OPT führt, folgt daraus nicht: Auf der gebauten Familie mit m′ = n/2 kostet jeder Lauf (3 − 6/n) · OPT, und das kommt 3 beliebig nahe.
+* Zugesagt (Ailon, Charikar, Newman; Theorem 6.1 in Ailons Dissertation, siehe Quellen): E[Kosten] ≤ 3 · OPT, Erwartung über die Pivotwahl bei fester Eingabe. **Je Lauf ist nichts mit 3 zugesagt.** Wegen Kosten ≥ OPT folgt nach Markov (eine Zeile, eigene Folgerung): P(ein Lauf > (3 + ε) · OPT) ≤ 2/(2 + ε), also verfehlen k unabhängige Läufe die Marke alle höchstens mit (2/(2 + ε))^k. Dass Wiederholen unter 3 · OPT führt, folgt daraus nicht: Auf der gebauten Familie mit m′ = n/2 kostet jeder Lauf (3 − 6/n) · OPT, und das kommt 3 beliebig nahe.
 * „Bester von k“ ist der Erwartungswert des Minimums von k unabhängigen Läufen („im Mittel“).
 * Die Formeln stehen auch im 📐-Expander der App.
 
@@ -46,7 +46,7 @@ E/OPT = 3 − 6/n und bester von k / OPT = 1 + (2m′/n)^k · (n − 3)/m′ (f�
 * Läufe, bis mit mindestens 95 % ein optimaler dabei war (m′ = 1 bis 10): 2, 2, 3, 4, 5, 6, 9, 14, 29, nie.
 * m′ = n/2: jede Pivotfolge kostet 3n/2 − 3 (alle Folgen bei n = 6 und 8 aufgezählt); es entstehen n verschiedene Einteilungen mit demselben Wert.
 * Ein Verschmelzen repariert jeden teuren Lauf dieser Familie (Gewinn n − 3; bis n = 12 für jedes m′ nachgezählt).
-* Die Endfälle stehen in der Literatur (m′ = 1: Ailon u. a. §11; m′ = n/2: Fischer u. a., Beweis zu Satz 3). Die Reihe dazwischen ist eine Rechnung in drei Zeilen; ob sie veröffentlicht ist, wurde nicht gesucht.
+* Die Endfälle stehen in der Literatur (m′ = 1: Ailon, Dissertation, Teil II, Kapitel 7; m′ = n/2: Fischer u. a., Beweis zu Satz 3). Die Reihe dazwischen ist eine Rechnung in drei Zeilen; ob sie veröffentlicht ist, wurde nicht gesucht.
 * Sechs Personen: m′ = 1: Kosten 1 mit 2/3, 4 mit 1/3; m′ = 2: 2 mit 1/3, 5 mit 2/3; m′ = 3: immer 6; jedes Mal E/OPT = 2.
 
 ### Genau ein gekipptes Urteil (n = 20, m′ = 10)
@@ -189,8 +189,8 @@ Die Spalte „erwartet“ unter „Befunde und Korrekturen“ ist nicht getestet
 ## Ehrliche Grenzen
 
 * **Die Falle ist gebaut** und mit „alle in eine Gruppe“ oder einem Verschmelzen gelöst; auf den gemessenen Zufallsurteilen (n = 40, höchstens gleich viel gelesene Arbeit) ist die Lokalsuche als Verfahren besser. Gezeigt wird das Verhalten der Zusage, nicht ein Verfahren zum Einsatz.
-* Satz 3 bei Fischer u. a. gilt für Verfahren, die als Gruppe **genau** die offene +-Nachbarschaft nehmen. LP-gestützte Verfahren bilden Gruppen anders (Ailon u. a. Satz 7.2: 5/2; hier nicht gezeigt).
-* Gewichtete Urteile (Gewichte je Paar zusammen 1) haben mit dem Pivot auf den Mehrheitsurteilen nach Satz 6.2 den Faktor 5; hier nicht gemessen.
+* Satz 3 bei Fischer u. a. gilt für Verfahren, die als Gruppe **genau** die offene +-Nachbarschaft nehmen. LP-gestützte Verfahren bilden Gruppen anders (Ailon, Dissertation, Theorem 6.6: 5/2; hier nicht gezeigt).
+* Gewichtete Urteile (Gewichte je Paar zusammen 1) haben mit dem Pivot auf den Mehrheitsurteilen nach Theorem 6.2 ebd. den Faktor 5; hier nicht gemessen.
 * Keine Instanzen über n = 40. Der praktische Vorzug des Pivots (Tempo, Einfachheit auf großen Graphen) ist **nicht gezeigt**.
 * Bei n = 40 mit Zufallsurteilen sind die Optima nicht bewiesen.
 * Ob „Gier je Dreieck“ eine Zusage hat oder in der Literatur steht, wurde nicht gesucht. Die Aussagen zu ihr gelten für die gemessenen Instanzen.
@@ -200,10 +200,10 @@ Die Spalte „erwartet“ unter „Befunde und Korrekturen“ ist nicht getestet
 
 | Aussage | Quelle | Wie gelesen |
 |---|---|---|
-| Satz 6.1 (3 im Erwartungswert), 6.2 (gewichtet), 7.2 (LP-KwikCluster), §10 (Hinweis auf die Derandomisierung durch Williamson und van Zuylen), §11 (enges Beispiel, Warren Schudy zugeschrieben) | N. Ailon, M. Charikar, A. Newman: Aggregating inconsistent information: ranking and clustering. Journal of the ACM 55(5), 2008 | Textauszug der genannten Stellen gelesen |
-| Beweisgedanke: p_t/3 ist eine Packung schlechter Dreiecke | ebd., Beweis zu Satz 3.1, auf den §6 verweist | hier an Zufallsgraphen mit Brüchen nachgerechnet |
+| Theorem 6.1 (3 im Erwartungswert), 6.2 (gewichtet), 6.6 (LP-KwikCluster, 5/2); Teil II, Kapitel 7 (Hinweis auf die Derandomisierung durch van Zuylen; enges Beispiel, von Warren Schudy mitgeteilt) | N. Ailon: Studies in Algorithms, Dissertation, Princeton University, 2006, [PDF](https://www.cs.princeton.edu/techreports/2006/763.pdf). Teil II beruht auf der gemeinsamen Arbeit mit M. Charikar und A. Newman, in der Zeitschrift: Aggregating inconsistent information: ranking and clustering, Journal of the ACM 55(5), 2008 | Textauszug der genannten Stellen der Dissertation gelesen; die Nummern sind ihre, nicht die der Zeitschriftenfassung |
+| Beweisgedanke: p_t/3 ist eine Packung schlechter Dreiecke | ebd., Beweis zu Theorem 6.1, der auf den zu Theorem 3.1 verweist | hier an Zufallsgraphen mit Brüchen nachgerechnet |
 | Satz 3 mit Beweis (3 − 3/Paarzahl), Definition „PIVOT algorithm“, Algorithmus 4, Lemma 15 mit Beweis | N. Fischer, E. Kipouridis, J. Klausen, M. Thorup: A Faster Algorithm for Constrained Correlation Clustering, arXiv:2501.03154 | Textauszug der genannten Stellen gelesen |
-| Original van Zuylen / Williamson (2009) | Mathematics of Operations Research | **nicht gelesen**; hier „in der Fassung von Fischer u. a.“ |
+| Satz 3.1 (Pivot mit dem kleinsten Quotienten aus Kosten und Budget), Satz 3.4 (deterministisches Verfahren mit Faktor 3: Budgets aus einem LP mit Dreiecksungleichungen, gepivotet auf dem daraus gerundeten Graphen) | A. van Zuylen, D. P. Williamson: Deterministic pivoting algorithms for constrained ranking and clustering problems, Mathematics of Operations Research (2009); [Preprint auf der Seite von Williamson](https://people.orie.cornell.edu/dpw/papers/pivoting.pdf) | Textauszug der genannten Stellen gelesen; die hier gerechnete Regel (Ladungs-LP, Pivot auf der Eingabe) steht in der Fassung von Fischer u. a. |
 
 ## Verwandte Demos
 
